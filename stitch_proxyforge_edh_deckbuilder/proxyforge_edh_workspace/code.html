@@ -1,0 +1,1120 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProxyForge EDH — Commander Proxy Deck Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-canvas': '#0B0D12',
+        'bg-surface': '#131720',
+        'bg-elevated': '#1B202C',
+        'border-subtle': '#242B3D',
+        'accent-primary': '#7C3AED',
+        'on-accent-primary': '#FFFFFF',
+        'accent-hover': '#9333EA',
+        'on-accent-hover': '#FFFFFF',
+        'accent-soft': '#1D1732',
+        'on-accent-soft': '#DDD6FE',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'status-success': '#10B981',
+        'on-status-success': '#0B0D12',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#0B0D12',
+        'status-danger': '#EF4444',
+        'on-status-danger': '#0B0D12',
+        'paper-white': '#F8FAFC',
+        'on-paper-white': '#0B0D12',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'section-header': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'overlay-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'overlay-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0D12; }
+    ::-webkit-scrollbar-thumb { background: #242B3D; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+  </style>
+</head>
+<body class="bg-bg-canvas text-text-primary font-body antialiased selection:bg-accent-primary selection:text-on-accent-primary">
+
+  <!-- Root Workspace Shell -->
+  <div class="min-h-[1024px] flex flex-col bg-bg-canvas text-text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP NAVIGATION BAR (56px height) -->
+    <header class="sticky top-0 z-30 h-14 shrink-0 bg-bg-surface border-b border-border-subtle px-md flex items-center justify-between gap-sm">
+
+      <!-- Left: Brand + Inline Editable Deck Title + Status Badge -->
+      <div class="flex items-center gap-sm min-w-0 shrink">
+        <!-- Purple card-frame logo + Title -->
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="w-7 h-8 rounded-sm bg-accent-soft border border-accent-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-on-accent-soft text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;">playing_cards</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary tracking-tight whitespace-nowrap">ProxyForge EDH</span>
+        </div>
+
+        <div class="h-5 w-px bg-border-subtle shrink-0"></div>
+
+        <!-- Inline Editable Deck Title -->
+        <div class="flex items-center gap-xs min-w-0 group">
+          <input id="deck-title-input" type="text" value="Atraxa, Praetors&#39; Voice — Superfriends" aria-label="Deck title" class="bg-transparent border border-transparent hover:border-border-subtle focus:border-accent-primary focus:bg-bg-elevated rounded-sm px-xs py-xs font-label text-label-lg text-text-primary focus:outline-none focus:ring-0 w-40 2xl:w-64 truncate transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Green Status Badge -->
+        <span id="deck-count-badge" data-component-id="chip-status-valid" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-success text-on-status-success shrink-0 tabular-nums whitespace-nowrap">
+          <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span id="deck-count-text" data-design-text-token="label-sm" class="font-label text-label-sm">100 / 100</span>
+        </span>
+      </div>
+
+      <!-- Center: Filter Pills + Compact Search -->
+      <div class="hidden lg:flex items-center gap-sm shrink-0">
+        <nav aria-label="Card category filters" class="flex items-center gap-xs" id="filter-pills">
+          <button data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="filter-pill px-sm py-xs rounded-full bg-accent-soft border border-accent-primary text-on-accent-soft whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">All</span>
+          </button>
+          <button data-filter="commander" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="filter-pill px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Commander</span>
+          </button>
+          <button data-filter="creatures" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="filter-pill px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Creatures</span>
+          </button>
+          <button data-filter="spells" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="filter-pill px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Spells</span>
+          </button>
+          <button data-filter="lands" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="filter-pill px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Lands</span>
+          </button>
+          <button data-filter="dfc" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="filter-pill px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Double-Faced</span>
+          </button>
+        </nav>
+
+        <!-- Compact Card Search Input -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-text-secondary text-label-md absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+          <input id="card-search-input" type="search" placeholder="Filter cards..." aria-label="Filter cards in deck" class="w-32 2xl:w-44 pl-7 pr-sm py-xs rounded-md bg-bg-elevated border border-border-subtle text-text-primary placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-accent-primary focus:ring-0 transition-colors duration-state-change ease-state-change">
+        </div>
+      </div>
+
+      <!-- Right: Import Deck (Ghost) + Export Print PDF (Primary Purple) -->
+      <div class="flex items-center gap-sm shrink-0">
+        <button id="import-deck-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-transparent border border-border-subtle text-text-primary hover:bg-bg-elevated whitespace-nowrap transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg text-text-secondary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Import Deck</span>
+        </button>
+
+        <button id="export-pdf-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change ease-state-change shadow-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">print</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Export Print PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- THREE-PANE WORKSPACE -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+
+      <!-- LEFT SIDEBAR: Decklist Editor (320px width) -->
+      <aside aria-label="Decklist Editor" class="w-full lg:w-80 shrink-0 bg-bg-surface border-b lg:border-b-0 lg:border-r border-border-subtle flex flex-col justify-between p-lg gap-md">
+
+        <div class="flex flex-col gap-md flex-1 min-h-0">
+          <!-- Segmented Tabs: Decklist (active) & Deck Stats -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Decklist views" class="grid grid-cols-2 p-xs rounded-md bg-bg-canvas border border-border-subtle gap-xs">
+              <button role="tab" id="tab-decklist" aria-selected="true" aria-controls="panel-decklist" tabindex="0" class="px-md py-xs rounded-sm bg-bg-elevated text-text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Decklist</span>
+              </button>
+              <button role="tab" id="tab-stats" aria-selected="false" aria-controls="panel-stats" tabindex="-1" class="px-md py-xs rounded-sm bg-transparent text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Deck Stats</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 1: Decklist -->
+          <div role="tabpanel" id="panel-decklist" aria-labelledby="tab-decklist" class="flex flex-col gap-md flex-1 min-h-0">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-text-secondary">Commander &amp; 99</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">Moxfield / MTGO</span>
+            </div>
+
+            <textarea id="decklist-textarea" aria-label="MTG Decklist" spellcheck="false" rows="18" class="w-full flex-1 min-h-80 rounded-md bg-bg-canvas border border-border-subtle focus:border-accent-primary focus:ring-0 p-md font-mono text-mono-md text-text-primary resize-none leading-relaxed">// Commander
+1 Atraxa, Praetors&#39; Voice (2XM) 190 *CMDR*
+
+// Planeswalkers &amp; Creatures
+1 Teferi, Hero of Dominaria (DOM) 207
+1 Valki, God of Lies // Tibalt, Cosmic Impostor (KHM) 114
+1 Deepglow Skate (CM2) 39
+1 Vorinclex, Monstrous Raider (KHM) 199
+1 Ezuri, Stalker of Spheres (ONE) 201
+
+// Artifacts &amp; Enchantments
+1 Sol Ring (CMM) 410
+1 Arcane Signet (CMM) 367
+1 Doubling Season (CMM) 283
+1 Chromatic Lantern (GRN) 233
+1 Oath of Teferi (DOM) 200
+
+// Instants &amp; Sorceries
+1 Cyclonic Rift (CMM) 84
+1 Swords to Plowshares (CMM) 60
+1 Demonic Tutor (CMM) 150
+1 Bala Ged Recovry
+
+// Lands
+1 Command Tower (CMM) 420
+1 Breeding Pool (RNA) 246
+1 Hallowed Fountain (RNA) 251
+1 Watery Grave (GRN) 259
+1 Overgrown Tomb (GRN) 253
+4 Forest (ONE) 271
+3 Island (ONE) 268
+3 Plains (ONE) 267
+2 Swamp (ONE) 269</textarea>
+
+            <!-- Action Row: Sync Deck + Clear -->
+            <div class="flex items-center gap-sm">
+              <button id="sync-deck-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-xs px-lg py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sync Deck</span>
+              </button>
+              <button id="clear-deck-btn" data-component-id="button-clear" data-component-type="button" data-component-variant="tertiary" type="button" class="px-md py-sm rounded-md bg-bg-elevated border border-border-subtle text-text-secondary hover:text-status-danger hover:border-status-danger transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: Deck Stats (hidden by default) -->
+          <div role="tabpanel" id="panel-stats" aria-labelledby="tab-stats" class="hidden flex-col gap-lg flex-1">
+            <div>
+              <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-text-secondary block mb-sm">Mana Curve (Avg CMC: 2.84)</span>
+              <div class="bg-bg-canvas border border-border-subtle rounded-md p-md flex items-end justify-between gap-xs h-32">
+                <div class="flex flex-col items-center gap-xs flex-1">
+                  <div class="w-full bg-accent-primary rounded-t-sm h-4"></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">1</span>
+                </div>
+                <div class="flex flex-col items-center gap-xs flex-1">
+                  <div class="w-full bg-accent-primary rounded-t-sm h-14"></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">2</span>
+                </div>
+                <div class="flex flex-col items-center gap-xs flex-1">
+                  <div class="w-full bg-accent-primary rounded-t-sm h-10"></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">3</span>
+                </div>
+                <div class="flex flex-col items-center gap-xs flex-1">
+                  <div class="w-full bg-accent-primary rounded-t-sm h-16"></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">4</span>
+                </div>
+                <div class="flex flex-col items-center gap-xs flex-1">
+                  <div class="w-full bg-accent-primary rounded-t-sm h-9"></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">5</span>
+                </div>
+                <div class="flex flex-col items-center gap-xs flex-1">
+                  <div class="w-full bg-accent-primary rounded-t-sm h-4"></div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">6+</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-text-secondary block mb-sm">Type Breakdown</span>
+              <div class="bg-bg-canvas border border-border-subtle rounded-md p-md flex flex-col gap-sm">
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Lands</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">36</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Planeswalkers</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">18</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Artifacts &amp; Ramp</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">14</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Instants &amp; Sorceries</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">19</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Creatures &amp; Enchantments</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">13</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer: Amber Warning Banner + Exclude Basic Lands Toggle -->
+        <div class="flex flex-col gap-md pt-md border-t border-border-subtle">
+          <!-- Amber Warning Banner -->
+          <div id="unparsed-warning" class="rounded-md bg-status-warning text-on-status-warning px-md py-sm flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md">1 card not found: &#39;Bala Ged Recovry&#39;</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">Did you mean Bala Ged Recovery?</span>
+            </div>
+          </div>
+
+          <!-- Exclude Basic Lands Toggle -->
+          <label class="flex items-center justify-between gap-md cursor-pointer">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Exclude Basic Lands</span>
+            <button id="exclude-basics-toggle" type="button" role="switch" aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-bg-elevated border border-border-subtle p-0 transition-colors duration-state-change ease-state-change">
+              <span class="toggle-thumb pointer-events-none block h-4 w-4 rounded-full bg-text-secondary transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </label>
+        </div>
+      </aside>
+
+      <!-- CENTER CANVAS: Visual Card Grid (Fluid width) -->
+      <main class="flex-1 bg-bg-canvas flex flex-col min-w-0">
+
+        <!-- Canvas Top Toolbar -->
+        <div class="px-xl py-md border-b border-border-subtle bg-bg-canvas flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-lg">
+            <!-- Grid Zoom Slider -->
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Zoom</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Small</span>
+              <input id="grid-zoom-slider" type="range" min="1" max="3" step="1" value="2" aria-label="Card grid zoom level" class="w-24 accent-accent-primary cursor-pointer">
+              <span id="grid-zoom-label" data-design-text-token="label-sm" class="font-label text-label-sm text-text-primary w-12">Medium</span>
+            </div>
+
+            <div class="h-4 w-px bg-border-subtle"></div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-sm">
+              <label for="sort-select" data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Sort</label>
+              <select id="sort-select" class="rounded-md bg-bg-elevated border border-border-subtle text-text-primary font-label text-label-md px-md py-xs focus:outline-none focus:border-accent-primary focus:ring-0">
+                <option value="type">Card Type</option>
+                <option value="cmc">Mana Value</option>
+                <option value="color">Color</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Reset Art Ghost Button -->
+          <button id="reset-art-btn" data-component-id="button-reset" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-md bg-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Reset Art</span>
+          </button>
+        </div>
+
+        <!-- Scrollable Card Grid -->
+        <div class="p-xl overflow-y-auto flex-1">
+          <div id="card-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-lg items-start">
+
+            <!-- CARD 1: Commander (Pinned Top-Left with Glowing Purple Crown Badge) -->
+            <article data-card-id="atraxa" data-category="commander creatures" data-name="Atraxa, Praetors&#39; Voice" data-cmc="4" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border-2 border-accent-primary shadow-[0_0_24px_rgba(124,58,237,0.35)] overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+              <!-- Commander Crown Badge -->
+              <div class="absolute top-sm left-sm z-10 inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Commander</span>
+              </div>
+
+              <!-- Card Frame Top -->
+              <div class="flex items-center justify-between gap-xs pt-xl px-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Atraxa, Praetors&#39; Voice</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-accent-soft shrink-0">GWUB</span>
+              </div>
+
+              <!-- Card Artwork -->
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVgNXTRG-kFh78WUXhsndkuB5mfJzyDLyDem41vHYVTBEaOYkXJ-vTyoGufqMLUBa-xNjZZuUul5HMgkfe10jursnTzNA43EwVGe_odnWqywe-OPPG3BU-XuG2wfT4ixhf5-KByJeWGGoKPpeb3XuZOINPrL1vui2F-kO3yiBs75axnneD4aQq4Rd67Qr7dQf-J1rmVyf-_mVXj7C-NL5RT-N6gxUprA-SDzYs7FxhufRY" alt="Atraxa, Praetors&#39; Voice artwork" class="w-full h-full object-cover">
+              </div>
+
+              <!-- Card Type & Rules -->
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Legendary Creature — Phyrexian Angel</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">Flying, vigilance, deathtouch, lifelink. Proliferate at end step.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">2XM · 190</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">4/4</span>
+                </div>
+              </div>
+
+              <!-- Hover Glass Overlay -->
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-accent-soft bg-accent-soft px-sm py-xs rounded-full">CMDR</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 2: Sol Ring -->
+            <article data-card-id="sol-ring" data-category="spells" data-name="Sol Ring" data-cmc="1" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Sol Ring</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">{1}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAp82Dpy9bFTvtT47dgX8WFRGzk0_HqdrUjAwHk8c4Ik77fp4igT9o-W-o-FoaBNSwuoFKqG5VBykD7tR1XLMMzM30L_BOOx9PK6CkaOHfzmd1_erQABvmVk6V9f5J9KOX-wudw2_kW_1zH3nCbUGshdVzi5UJ8Vhw2haohNz3UCfvxbuIDq6DMZV-BFhokwPycJyLoM6vYpL4KFSVFKkrjYyTvrDK4xeC3KDLIeAWiYvJFfqM" alt="Sol Ring artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Artifact</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">{T}: Add {C}{C}.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM · 410</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">U</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM 410</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 3: Arcane Signet -->
+            <article data-card-id="arcane-signet" data-category="spells" data-name="Arcane Signet" data-cmc="2" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Arcane Signet</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">{2}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2JtGkDjt9MoCqWtcq69HVir7zZ-WFHfgIMguGP-xM7YwdAXFB3D6KcNpVCTOYX6tRNTaljRi9HmZ51lb6aVAxgf5SWL8do5C2-TvD5axhLv-DU4K4gUlryx7BfPS1-xY0SlDTAtYB1cpfJAoqybH_RV4qCjD1JsyS6H_l2dubJgGXZkn0t82bLfagTHIFPybj3mzMhxgIqWDgpJPMpFpk7MdHZ3FU3vrDQVcz9eNmE5I1wVTuCmtDeA" alt="Arcane Signet artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Artifact</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">{T}: Add one mana of any color in your commander&#39;s identity.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM · 367</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">C</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM 367</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 4: Valki, God of Lies // Tibalt, Cosmic Impostor (Double-Faced Card) -->
+            <article data-card-id="valki-dfc" data-category="creatures dfc" data-name="Valki, God of Lies // Tibalt, Cosmic Impostor" data-cmc="2" data-face="front" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="dfc-title font-label text-label-md text-text-primary truncate">Valki, God of Lies</span>
+                <span data-design-text-token="mono-sm" class="dfc-cost font-mono text-mono-sm text-text-secondary shrink-0">{1}{B}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEOy-SG3EqnZaZxezcFbou93_ZR0Y4NP5de2U6TupxsFsSpxyzZoZNZzm7dUTmrj8-4HMzjryk9u5SWmuuyRyp4ciPQ-ZTuS9b8H5CT3b73yQuy97Y6eErLNGdK4VHsIX0FBIAO2-iFuHSjDV1lffD6PuItEzLfmMazfbyk9l07qwK-SwrSbNX1l0xc00mgBg2KMUYjrkXfxd7a66ZuOPWCSzMX-VAZ73KFKqhZ8W8hEzaPJE" alt="Valki, God of Lies artwork" class="w-full h-full object-cover">
+                <span class="absolute top-xs right-xs px-xs py-0 rounded-sm bg-bg-canvas/85 font-mono text-mono-sm text-on-accent-soft border border-border-subtle">DFC</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="dfc-type font-label text-label-sm text-text-secondary truncate">Legendary Creature — God</span>
+                <p data-design-text-token="body-sm" class="dfc-rules font-body text-body-sm text-text-primary line-clamp-2 leading-tight">Each opponent reveals their hand. Exile a creature card.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">KHM · 114</span>
+                  <span data-design-text-token="mono-sm" class="dfc-pt font-mono text-mono-sm text-text-primary">2/1</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-accent-soft">2 Faces</span>
+                  <button type="button" aria-label="Flip Double-Faced Card" class="flip-dfc-btn w-7 h-7 rounded-md bg-bg-elevated border border-border-subtle text-text-primary hover:border-accent-hover flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">flip</span>
+                  </button>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 5: Teferi, Hero of Dominaria -->
+            <article data-card-id="teferi" data-category="spells dfc" data-name="Teferi, Hero of Dominaria" data-cmc="5" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Teferi, Hero of Dominaria</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">{3}{W}{U}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa0rG21E9q6bPH0N8OCC8lpFJ-SSAHjFnefcFDVBKTZN_aWYGG8r16uRtoMriOlmA0enz4Cvf5SAWkQ1mH9Lwf1Z8sx98UD_V03hbnXrlmRdmYgIUIsFIZnkPT-756RWXPL24-dLMTqWIuwgz0gx5cz-rV6CDVCM65hmGL22RrqNg_iDPLf4jTNFu9baNJj5BiqRk7VFUNX19Y3jkYNZlSQUqHwUpMMk4ERjJaBn56dnA" alt="Teferi, Hero of Dominaria artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Legendary Planeswalker — Teferi</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">+1: Draw a card. Untap two lands at end step.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">DOM · 207</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary">4</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">DOM 207</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 6: Doubling Season -->
+            <article data-card-id="doubling-season" data-category="spells" data-name="Doubling Season" data-cmc="5" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Doubling Season</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">{4}{G}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrsATUp0Bu0wAgpQgiotqKn0bTbkPAeD_0aY5wbgHj4qlevj0HZzHUElTAD0VLcrTVGe87G6tbODBn9swpMO3rTfTw22xL6bKM2cYGhYAzGzVjZWqgUirZzc0Qd0wYF058AIij_jhjTFXmlUQlBWJml4qxYknWalUimgr20IjUCRf3a6oL6iakjVm4SBGzqdhqSIP2UpRG-6BXDp7hx2jwFxw8UyL0HxCdiWYkJdyqb3rAek7MDhmsKGv4iw" alt="Doubling Season artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Enchantment</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">Double tokens and counters placed on permanents you control.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM · 283</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">M</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM 283</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 7: Cyclonic Rift -->
+            <article data-card-id="cyclonic-rift" data-category="spells" data-name="Cyclonic Rift" data-cmc="2" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Cyclonic Rift</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">{1}{U}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgItCXj-WrCPL1MLKqIye4WrrfDI-fR-jSypsgtnZlhAMGvx-XkkagP5jtbc07Elo1-fc7q24sY0pXVLRvWIG4x9WjmLp_wgsHzAOc7vIv5V8onsFFJ2tM_JYwC72bnQ95vHZ16dRoGuOmVB-OMhcvETaSQdupqqAzaYVe4jbS3lJZVKfY_owBqmA7LAw9Z8XkFv8JqIwWBpaOnjP9yShSK0bC2zr7f-iNQX1y65UuP3Glw2_WmI-3cH0" alt="Cyclonic Rift artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Instant</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">Return target nonland permanent you don&#39;t control. Overload {6}{U}.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM · 84</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">R</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM 84</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 8: Swords to Plowshares -->
+            <article data-card-id="swords-to-plowshares" data-category="spells" data-name="Swords to Plowshares" data-cmc="1" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Swords to Plowshares</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">{W}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmi0D1pBoJmCZImz4YvjY4reo7k0x65SUUJvNj9PECpfYvAd80wGMQv8HM2Ov8PF41V2sfIB80yw5c9s6JNdgqO_BhXQZ1I9dDKBo6ygOmmmUwGISCyLOMmClr5sPLVGeNdnSUS6x2Nq653K_PfBjoUTUCdDoD7fLElHvnweBcayRbU0DTMDERyqpRG0wpj6GUy_44hOFOwK_BpsKF_v5Jhe0sZKCeCK2FNjUYrA_E_DT55gOUPDu_i9EtEHBA" alt="Swords to Plowshares artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Instant</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">Exile target creature. Its controller gains life equal to its power.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM · 60</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">U</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM 60</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 9: Demonic Tutor -->
+            <article data-card-id="demonic-tutor" data-category="spells" data-name="Demonic Tutor" data-cmc="2" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Demonic Tutor</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">{1}{B}</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP4cA6PpE1LU_YZ8HorPuzUegGKpioySqu_mkJSe2XuQrqXCYTbz2tYjfpBzsmyaTnT6RYDY_8dgn8xGAEgF-8Y3MnE8PXAlC9yVJ68NhVYBvtajnHOHF3twxMxNbqTfDpz5bGhVJ92BuKWIRJcHgPILK-bAsnBJsOLr2Alo3RQex2drwfpnJGx4nZ9SSKshVDU5Y5BG640PII4P5-TdGgZ6OeV7Mv68L0oiGIcsWT-RFBSU7P0a_CL-M" alt="Demonic Tutor artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Sorcery</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">Search your library for a card, put it into your hand, then shuffle.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM · 150</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">R</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM 150</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 10: Command Tower -->
+            <article data-card-id="command-tower" data-category="lands" data-name="Command Tower" data-cmc="0" class="mtg-card group relative aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle overflow-hidden flex flex-col justify-between p-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-accent-hover">
+              <div class="flex items-center justify-between gap-xs px-xs pt-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Command Tower</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary shrink-0">LAND</span>
+              </div>
+              <div class="relative w-full aspect-[4/3] rounded-sm overflow-hidden border border-border-subtle my-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB92rzv6EiynQHorF1LOJXb-5PaWiOoN7yN93wzbAbNCwjnqnK2pPDgIkMGX8dztqz8-QBWUl94gP83lDM0J9lLvyeHRqhxLgTC6eC2X6jARIGZx8GkFzkIShqnEJb1dzRziwp0lC50OJOcYaOKKrTXHy6wkD0c7_fQFKXDlVrJKEzFRg-On3BoRi_aHiWMK7q7QSeTEaC8pquchs8qr2cSU9Y9MaTov5VKht8GGMhWpJuegzKKucEOBKQ" alt="Command Tower artwork" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 flex flex-col justify-between bg-bg-elevated border border-border-subtle rounded-sm p-sm gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary truncate">Land</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary line-clamp-2 leading-tight">{T}: Add one mana of any color in your commander&#39;s color identity.</p>
+                <div class="flex items-center justify-between pt-xs border-t border-border-subtle">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM · 420</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">C</span>
+                </div>
+              </div>
+              <div class="card-hover-overlay absolute inset-0 z-20 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-overlay-enter ease-overlay-enter flex flex-col items-center justify-between p-md">
+                <div class="w-full flex justify-end">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">CMM 420</span>
+                </div>
+                <button type="button" class="change-art-btn inline-flex items-center gap-xs px-md py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Art</span>
+                </button>
+                <div class="flex items-center gap-sm bg-bg-surface border border-border-subtle rounded-full px-sm py-xs">
+                  <button type="button" class="qty-dec w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val font-mono text-mono-sm text-text-primary tabular-nums px-xs">1</span>
+                  <button type="button" class="qty-inc w-5 h-5 rounded-full hover:bg-bg-elevated text-text-primary flex items-center justify-center" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR: Print Settings (280px width) -->
+      <aside aria-label="Print Settings" class="w-full lg:w-72 shrink-0 bg-bg-surface border-t lg:border-t-0 lg:border-l border-border-subtle flex flex-col justify-between p-lg gap-lg">
+
+        <div class="flex flex-col gap-lg">
+          <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-text-secondary">Print Sheet Layout</span>
+
+          <!-- Mini Live Wireframe Diagram: 3x3 card grid on white US Letter sheet with corner crop marks -->
+          <div class="bg-bg-canvas border border-border-subtle rounded-md p-md flex flex-col items-center gap-sm">
+            <div id="sheet-wireframe" class="relative w-32 aspect-[85/110] bg-paper-white rounded-sm p-3 shadow-md flex items-center justify-center">
+              <!-- Corner Crop Marks -->
+              <span class="crop-mark absolute top-1 left-1 w-2 h-2 border-t border-l border-on-paper-white"></span>
+              <span class="crop-mark absolute top-1 right-1 w-2 h-2 border-t border-r border-on-paper-white"></span>
+              <span class="crop-mark absolute bottom-1 left-1 w-2 h-2 border-b border-l border-on-paper-white"></span>
+              <span class="crop-mark absolute bottom-1 right-1 w-2 h-2 border-b border-r border-on-paper-white"></span>
+
+              <!-- 3x3 Card Grid -->
+              <div id="wireframe-grid" class="grid grid-cols-3 gap-1 w-full h-full">
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+              </div>
+            </div>
+            <span id="wireframe-caption" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">US Letter · 3×3 Grid</span>
+          </div>
+
+          <!-- Paper Size Dropdown -->
+          <div class="flex flex-col gap-xs">
+            <label for="paper-size-select" data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Paper Size</label>
+            <select id="paper-size-select" class="w-full rounded-md bg-bg-elevated border border-border-subtle text-text-primary font-body text-body-sm px-md py-sm focus:outline-none focus:border-accent-primary focus:ring-0">
+              <option value="letter">US Letter (8.5&#34; × 11&#34;)</option>
+              <option value="a4">A4 (210mm × 297mm)</option>
+            </select>
+          </div>
+
+          <!-- Card Size Locked Readout + 100% Scale Badge -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Card Size</span>
+            <div class="flex items-center justify-between rounded-md bg-bg-canvas border border-border-subtle px-md py-sm">
+              <div class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-text-secondary text-label-lg" aria-hidden="true">lock</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">63mm × 88mm</span>
+              </div>
+              <span class="px-sm py-0 rounded-full bg-status-success text-on-status-success font-label text-label-sm">100% Scale</span>
+            </div>
+          </div>
+
+          <!-- Card Gap Segmented Buttons -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Card Gap</span>
+            <div class="grid grid-cols-3 p-xs rounded-md bg-bg-canvas border border-border-subtle gap-xs" id="gap-segmented">
+              <button type="button" data-gap="0" class="gap-btn px-sm py-xs rounded-sm bg-transparent text-text-secondary hover:text-text-primary font-mono text-mono-sm transition-colors duration-state-change">0mm</button>
+              <button type="button" data-gap="1" class="gap-btn px-sm py-xs rounded-sm bg-bg-elevated text-text-primary font-mono text-mono-sm transition-colors duration-state-change">1mm</button>
+              <button type="button" data-gap="2" class="gap-btn px-sm py-xs rounded-sm bg-transparent text-text-secondary hover:text-text-primary font-mono text-mono-sm transition-colors duration-state-change">2mm</button>
+            </div>
+          </div>
+
+          <!-- Crop Marks Toggle + Color Selector -->
+          <div class="flex flex-col gap-sm">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Crop Marks</span>
+              <button id="crop-marks-toggle" type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center justify-end rounded-full bg-accent-primary border border-accent-primary p-0 transition-colors duration-state-change ease-state-change">
+                <span class="toggle-thumb pointer-events-none block h-4 w-4 rounded-full bg-on-accent-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </label>
+
+            <div class="grid grid-cols-2 p-xs rounded-md bg-bg-canvas border border-border-subtle gap-xs" id="crop-color-segmented">
+              <button type="button" data-crop-color="black" class="crop-color-btn px-sm py-xs rounded-sm bg-bg-elevated text-text-primary font-label text-label-sm transition-colors duration-state-change">Black</button>
+              <button type="button" data-crop-color="gray" class="crop-color-btn px-sm py-xs rounded-sm bg-transparent text-text-secondary hover:text-text-primary font-label text-label-sm transition-colors duration-state-change">Gray</button>
+            </div>
+          </div>
+
+          <!-- DFC Handling Radio Buttons -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">DFC Handling</span>
+            <div class="flex flex-col gap-xs">
+              <label class="flex items-center gap-sm px-md py-sm rounded-md bg-bg-canvas border border-border-subtle cursor-pointer hover:border-accent-hover transition-colors duration-state-change">
+                <input type="radio" name="dfc-handling" value="both" checked class="text-accent-primary bg-bg-elevated border-border-subtle focus:ring-accent-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Print Front &amp; Back</span>
+              </label>
+              <label class="flex items-center gap-sm px-md py-sm rounded-md bg-bg-canvas border border-border-subtle cursor-pointer hover:border-accent-hover transition-colors duration-state-change">
+                <input type="radio" name="dfc-handling" value="front" class="text-accent-primary bg-bg-elevated border-border-subtle focus:ring-accent-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Front Only</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Card at Bottom -->
+        <div class="rounded-md bg-accent-soft border border-accent-primary p-md flex flex-col gap-xs">
+          <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-on-accent-soft">Print Summary</span>
+          <p id="print-summary-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums text-balance">104 Printable Faces → 12 Pages</p>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- ART PICKER MODAL (Hidden by default; opens on "Change Art" click) -->
+  <div id="art-picker-modal" role="dialog" aria-modal="true" aria-labelledby="art-modal-title" class="hidden fixed inset-0 z-50 bg-bg-canvas/85 flex items-center justify-center p-lg">
+    <div class="w-full max-w-4xl max-h-[870px] bg-bg-surface border border-border-subtle rounded-lg flex flex-col overflow-hidden shadow-2xl" data-stitch-vh="max-h-[870px]===max-h-[85vh]">
+      <div class="px-xl py-lg border-b border-border-subtle flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <h2 id="art-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Select Printing — Atraxa, Praetors&#39; Voice</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Choose high-resolution Scryfall artwork for your proxy sheet</span>
+        </div>
+        <button id="close-art-modal-btn" type="button" aria-label="Close Art Picker" class="w-8 h-8 rounded-md bg-bg-elevated border border-border-subtle text-text-primary hover:border-accent-hover flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-xl overflow-y-auto grid grid-cols-2 sm:grid-cols-4 gap-lg">
+        <button type="button" class="printing-option aspect-[63/88] rounded-[4.75%] bg-bg-elevated border-2 border-accent-primary p-sm flex flex-col justify-between text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVgNXTRG-kFh78WUXhsndkuB5mfJzyDLyDem41vHYVTBEaOYkXJ-vTyoGufqMLUBa-xNjZZuUul5HMgkfe10jursnTzNA43EwVGe_odnWqywe-OPPG3BU-XuG2wfT4ixhf5-KByJeWGGoKPpeb3XuZOINPrL1vui2F-kO3yiBs75axnneD4aQq4Rd67Qr7dQf-J1rmVyf-_mVXj7C-NL5RT-N6gxUprA-SDzYs7FxhufRY" alt="2XM Borderless" class="w-full aspect-[4/3] object-cover rounded-sm">
+          <div>
+            <span class="font-label text-label-md text-text-primary block">Double Masters</span>
+            <span class="font-mono text-mono-sm text-on-accent-soft">2XM · #190</span>
+          </div>
+        </button>
+        <button type="button" class="printing-option aspect-[63/88] rounded-[4.75%] bg-bg-elevated border border-border-subtle hover:border-accent-hover p-sm flex flex-col justify-between text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVgNXTRG-kFh78WUXhsndkuB5mfJzyDLyDem41vHYVTBEaOYkXJ-vTyoGufqMLUBa-xNjZZuUul5HMgkfe10jursnTzNA43EwVGe_odnWqywe-OPPG3BU-XuG2wfT4ixhf5-KByJeWGGoKPpeb3XuZOINPrL1vui2F-kO3yiBs75axnneD4aQq4Rd67Qr7dQf-J1rmVyf-_mVXj7C-NL5RT-N6gxUprA-SDzYs7FxhufRY" alt="MUL Showcase" class="w-full aspect-[4/3] object-cover rounded-sm">
+          <div>
+            <span class="font-label text-label-md text-text-primary block">Multiverse Legends</span>
+            <span class="font-mono text-mono-sm text-text-secondary">MUL · #033</span>
+          </div>
+        </button>
+        <button type="button" class="printing-option aspect-[63/88] rounded-[4.75%] bg-bg-elevated border border-border-subtle hover:border-accent-hover p-sm flex flex-col justify-between text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVgNXTRG-kFh78WUXhsndkuB5mfJzyDLyDem41vHYVTBEaOYkXJ-vTyoGufqMLUBa-xNjZZuUul5HMgkfe10jursnTzNA43EwVGe_odnWqywe-OPPG3BU-XuG2wfT4ixhf5-KByJeWGGoKPpeb3XuZOINPrL1vui2F-kO3yiBs75axnneD4aQq4Rd67Qr7dQf-J1rmVyf-_mVXj7C-NL5RT-N6gxUprA-SDzYs7FxhufRY" alt="C16 Original" class="w-full aspect-[4/3] object-cover rounded-sm">
+          <div>
+            <span class="font-label text-label-md text-text-primary block">Commander 2016</span>
+            <span class="font-mono text-mono-sm text-text-secondary">C16 · #028</span>
+          </div>
+        </button>
+        <button type="button" class="printing-option aspect-[63/88] rounded-[4.75%] bg-bg-elevated border border-border-subtle hover:border-accent-hover p-sm flex flex-col justify-between text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVgNXTRG-kFh78WUXhsndkuB5mfJzyDLyDem41vHYVTBEaOYkXJ-vTyoGufqMLUBa-xNjZZuUul5HMgkfe10jursnTzNA43EwVGe_odnWqywe-OPPG3BU-XuG2wfT4ixhf5-KByJeWGGoKPpeb3XuZOINPrL1vui2F-kO3yiBs75axnneD4aQq4Rd67Qr7dQf-J1rmVyf-_mVXj7C-NL5RT-N6gxUprA-SDzYs7FxhufRY" alt="SLD Foil" class="w-full aspect-[4/3] object-cover rounded-sm">
+          <div>
+            <span class="font-label text-label-md text-text-primary block">Secret Lair Drop</span>
+            <span class="font-mono text-mono-sm text-text-secondary">SLD · #1112</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Workspace Script -->
+  <script>
+    (function () {
+      // 1. Segmented Tabs (Decklist vs Deck Stats)
+      const tabDecklist = document.getElementById('tab-decklist');
+      const tabStats = document.getElementById('tab-stats');
+      const panelDecklist = document.getElementById('panel-decklist');
+      const panelStats = document.getElementById('panel-stats');
+
+      function activateTab(activeTab, inactiveTab, activePanel, inactivePanel) {
+        activeTab.setAttribute('aria-selected', 'true');
+        activeTab.setAttribute('tabindex', '0');
+        activeTab.classList.add('bg-bg-elevated', 'text-text-primary');
+        activeTab.classList.remove('bg-transparent', 'text-text-secondary');
+
+        inactiveTab.setAttribute('aria-selected', 'false');
+        inactiveTab.setAttribute('tabindex', '-1');
+        inactiveTab.classList.remove('bg-bg-elevated', 'text-text-primary');
+        inactiveTab.classList.add('bg-transparent', 'text-text-secondary');
+
+        activePanel.classList.remove('hidden');
+        activePanel.classList.add('flex');
+        inactivePanel.classList.add('hidden');
+        inactivePanel.classList.remove('flex');
+      }
+
+      tabDecklist.addEventListener('click', function () {
+        activateTab(tabDecklist, tabStats, panelDecklist, panelStats);
+      });
+      tabStats.addEventListener('click', function () {
+        activateTab(tabStats, tabDecklist, panelStats, panelDecklist);
+      });
+
+      // 2. Category Filter Pills + Search
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const searchInput = document.getElementById('card-search-input');
+      const cards = document.querySelectorAll('.mtg-card');
+      let currentFilter = 'all';
+
+      function applyCardFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          const cats = card.getAttribute('data-category') || '';
+          const name = (card.getAttribute('data-name') || '').toLowerCase();
+          const matchesFilter = currentFilter === 'all' || cats.split(' ').includes(currentFilter);
+          const matchesQuery = !query || name.includes(query);
+          card.style.display = (matchesFilter && matchesQuery) ? '' : 'none';
+        });
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          currentFilter = pill.getAttribute('data-filter');
+          filterPills.forEach(function (p) {
+            const isActive = p === pill;
+            p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            if (isActive) {
+              p.classList.add('bg-accent-soft', 'border-accent-primary', 'text-on-accent-soft');
+              p.classList.remove('bg-transparent', 'border-transparent', 'text-text-secondary');
+            } else {
+              p.classList.remove('bg-accent-soft', 'border-accent-primary', 'text-on-accent-soft');
+              p.classList.add('bg-transparent', 'border-transparent', 'text-text-secondary');
+            }
+          });
+          applyCardFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyCardFilters);
+      }
+
+      // 3. Grid Zoom Slider
+      const zoomSlider = document.getElementById('grid-zoom-slider');
+      const zoomLabel = document.getElementById('grid-zoom-label');
+      const cardGrid = document.getElementById('card-grid');
+
+      zoomSlider.addEventListener('input', function () {
+        const val = zoomSlider.value;
+        cardGrid.classList.remove('xl:grid-cols-4', 'xl:grid-cols-3', 'xl:grid-cols-2');
+        if (val === '1') {
+          zoomLabel.textContent = 'Small';
+          cardGrid.classList.add('xl:grid-cols-4');
+        } else if (val === '2') {
+          zoomLabel.textContent = 'Medium';
+          cardGrid.classList.add('xl:grid-cols-3');
+        } else {
+          zoomLabel.textContent = 'Large';
+          cardGrid.classList.add('xl:grid-cols-2');
+        }
+      });
+
+      // 4. Sort Dropdown
+      const sortSelect = document.getElementById('sort-select');
+      sortSelect.addEventListener('change', function () {
+        const mode = sortSelect.value;
+        const arr = Array.from(cards);
+        arr.sort(function (a, b) {
+          if (a.getAttribute('data-card-id') === 'atraxa') return -1;
+          if (b.getAttribute('data-card-id') === 'atraxa') return 1;
+          if (mode === 'name') {
+            return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+          }
+          if (mode === 'cmc') {
+            return Number(a.getAttribute('data-cmc')) - Number(b.getAttribute('data-cmc'));
+          }
+          return 0;
+        });
+        arr.forEach(function (el) { cardGrid.appendChild(el); });
+      });
+
+      // 5. Card Quantity Stepper & DFC Flip
+      document.querySelectorAll('.qty-inc').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const valEl = btn.parentElement.querySelector('.qty-val');
+          valEl.textContent = String(Number(valEl.textContent) + 1);
+        });
+      });
+      document.querySelectorAll('.qty-dec').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const valEl = btn.parentElement.querySelector('.qty-val');
+          const next = Math.max(0, Number(valEl.textContent) - 1);
+          valEl.textContent = String(next);
+        });
+      });
+
+      const flipBtn = document.querySelector('.flip-dfc-btn');
+      if (flipBtn) {
+        flipBtn.addEventListener('click', function () {
+          const card = flipBtn.closest('.mtg-card');
+          const isFront = card.getAttribute('data-face') === 'front';
+          card.setAttribute('data-face', isFront ? 'back' : 'front');
+          card.querySelector('.dfc-title').textContent = isFront ? 'Tibalt, Cosmic Impostor' : 'Valki, God of Lies';
+          card.querySelector('.dfc-cost').textContent = isFront ? '{5}{B}{R}' : '{1}{B}';
+          card.querySelector('.dfc-type').textContent = isFront ? 'Legendary Planeswalker — Tibalt' : 'Legendary Creature — God';
+          card.querySelector('.dfc-rules').textContent = isFront ? 'You may play cards exiled with Tibalt, Cosmic Impostor.' : 'Each opponent reveals their hand. Exile a creature card.';
+          card.querySelector('.dfc-pt').textContent = isFront ? '5' : '2/1';
+        });
+      }
+
+      // 6. Art Picker Modal
+      const artModal = document.getElementById('art-picker-modal');
+      const artModalTitle = document.getElementById('art-modal-title');
+      const closeArtModalBtn = document.getElementById('close-art-modal-btn');
+
+      document.querySelectorAll('.change-art-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.mtg-card');
+          artModalTitle.textContent = 'Select Printing — ' + card.getAttribute('data-name');
+          artModal.classList.remove('hidden');
+        });
+      });
+      closeArtModalBtn.addEventListener('click', function () {
+        artModal.classList.add('hidden');
+      });
+      artModal.addEventListener('click', function (e) {
+        if (e.target === artModal) artModal.classList.add('hidden');
+      });
+
+      // 7. Toggle Switches & Print Summary Updates
+      const excludeToggle = document.getElementById('exclude-basics-toggle');
+      const cropToggle = document.getElementById('crop-marks-toggle');
+      const printSummary = document.getElementById('print-summary-text');
+      const cropMarks = document.querySelectorAll('.crop-mark');
+      const wireframeGrid = document.getElementById('wireframe-grid');
+      const wireframeCaption = document.getElementById('wireframe-caption');
+      const paperSelect = document.getElementById('paper-size-select');
+
+      let excludeBasics = false;
+      let dfcMode = 'both';
+
+      function updatePrintSummary() {
+        const baseCards = excludeBasics ? 88 : 100;
+        const dfcExtra = dfcMode === 'both' ? 4 : 0;
+        const faces = baseCards + dfcExtra;
+        const pages = Math.ceil(faces / 9);
+        printSummary.textContent = faces + ' Printable Faces → ' + pages + ' Pages';
+      }
+
+      excludeToggle.addEventListener('click', function () {
+        excludeBasics = !excludeBasics;
+        excludeToggle.setAttribute('aria-checked', String(excludeBasics));
+        excludeToggle.classList.toggle('bg-accent-primary', excludeBasics);
+        excludeToggle.classList.toggle('border-accent-primary', excludeBasics);
+        excludeToggle.classList.toggle('justify-end', excludeBasics);
+        excludeToggle.classList.toggle('bg-bg-elevated', !excludeBasics);
+        excludeToggle.classList.toggle('border-border-subtle', !excludeBasics);
+        const thumb = excludeToggle.querySelector('.toggle-thumb');
+        thumb.classList.toggle('bg-on-accent-primary', excludeBasics);
+        thumb.classList.toggle('bg-text-secondary', !excludeBasics);
+        updatePrintSummary();
+      });
+
+      cropToggle.addEventListener('click', function () {
+        const isOn = cropToggle.getAttribute('aria-checked') !== 'true';
+        cropToggle.setAttribute('aria-checked', String(isOn));
+        cropToggle.classList.toggle('bg-accent-primary', isOn);
+        cropToggle.classList.toggle('border-accent-primary', isOn);
+        cropToggle.classList.toggle('justify-end', isOn);
+        cropToggle.classList.toggle('bg-bg-elevated', !isOn);
+        cropToggle.classList.toggle('border-border-subtle', !isOn);
+        const thumb = cropToggle.querySelector('.toggle-thumb');
+        thumb.classList.toggle('bg-on-accent-primary', isOn);
+        thumb.classList.toggle('bg-text-secondary', !isOn);
+        cropMarks.forEach(function (m) { m.style.opacity = isOn ? '1' : '0'; });
+      });
+
+      document.querySelectorAll('.gap-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.gap-btn').forEach(function (b) {
+            b.classList.remove('bg-bg-elevated', 'text-text-primary');
+            b.classList.add('bg-transparent', 'text-text-secondary');
+          });
+          btn.classList.add('bg-bg-elevated', 'text-text-primary');
+          btn.classList.remove('bg-transparent', 'text-text-secondary');
+          const gap = btn.getAttribute('data-gap');
+          wireframeGrid.style.gap = gap === '0' ? '0px' : (gap === '1' ? '2px' : '4px');
+        });
+      });
+
+      document.querySelectorAll('.crop-color-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.crop-color-btn').forEach(function (b) {
+            b.classList.remove('bg-bg-elevated', 'text-text-primary');
+            b.classList.add('bg-transparent', 'text-text-secondary');
+          });
+          btn.classList.add('bg-bg-elevated', 'text-text-primary');
+          btn.classList.remove('bg-transparent', 'text-text-secondary');
+          const color = btn.getAttribute('data-crop-color');
+          cropMarks.forEach(function (m) {
+            m.style.borderColor = color === 'gray' ? '#94A3B8' : '#0B0D12';
+          });
+        });
+      });
+
+      paperSelect.addEventListener('change', function () {
+        wireframeCaption.textContent = (paperSelect.value === 'a4' ? 'A4' : 'US Letter') + ' · 3×3 Grid';
+      });
+
+      document.querySelectorAll('input[name="dfc-handling"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          dfcMode = radio.value;
+          updatePrintSummary();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

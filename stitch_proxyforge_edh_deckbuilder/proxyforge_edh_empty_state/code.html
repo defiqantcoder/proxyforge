@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProxyForge EDH — Empty State Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-canvas': '#0B0D12',
+        'bg-surface': '#131720',
+        'bg-elevated': '#1B202C',
+        'border-subtle': '#242B3D',
+        'accent-primary': '#7C3AED',
+        'on-accent-primary': '#FFFFFF',
+        'accent-hover': '#9333EA',
+        'on-accent-hover': '#FFFFFF',
+        'accent-soft': '#1D1732',
+        'on-accent-soft': '#DDD6FE',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'status-success': '#10B981',
+        'on-status-success': '#0B0D12',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#0B0D12',
+        'status-danger': '#EF4444',
+        'on-status-danger': '#0B0D12',
+        'paper-white': '#F8FAFC',
+        'on-paper-white': '#0B0D12',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'section-header': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'overlay-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'overlay-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0D12; }
+    ::-webkit-scrollbar-thumb { background: #242B3D; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+  </style>
+</head>
+<body class="bg-bg-canvas text-text-primary font-body antialiased selection:bg-accent-primary selection:text-on-accent-primary">
+
+  <!-- Root Workspace Shell -->
+  <div class="min-h-[1024px] flex flex-col bg-bg-canvas text-text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP NAVIGATION BAR (56px height) -->
+    <header class="sticky top-0 z-30 h-14 shrink-0 bg-bg-surface border-b border-border-subtle px-md flex items-center justify-between gap-sm">
+
+      <!-- Left: Brand + Inline Editable Deck Title + Amber Status Badge -->
+      <div class="flex items-center gap-sm min-w-0 shrink">
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="w-7 h-8 rounded-sm bg-accent-soft border border-accent-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-on-accent-soft text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;">playing_cards</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-text-primary tracking-tight whitespace-nowrap">ProxyForge EDH</span>
+        </div>
+
+        <div class="h-5 w-px bg-border-subtle shrink-0"></div>
+
+        <!-- Inline Editable Deck Title -->
+        <div class="flex items-center gap-xs min-w-0">
+          <input id="deck-title-input" type="text" value="Untitled Commander Deck" aria-label="Deck title" class="bg-transparent border border-transparent hover:border-border-subtle focus:border-accent-primary focus:bg-bg-elevated rounded-sm px-xs py-xs font-label text-label-lg text-text-primary focus:outline-none focus:ring-0 w-44 2xl:w-64 truncate transition-colors duration-state-change ease-state-change">
+        </div>
+
+        <!-- Amber 0 / 100 Cards Badge -->
+        <span id="deck-count-badge" data-component-id="chip-status-empty" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-warning text-on-status-warning shrink-0 tabular-nums whitespace-nowrap">
+          <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">info</span>
+          <span id="deck-count-text" data-design-text-token="label-sm" class="font-label text-label-sm">0 / 100 Cards</span>
+        </span>
+      </div>
+
+      <!-- Center: Filter Pills + Compact Search -->
+      <div class="hidden lg:flex items-center gap-sm shrink-0">
+        <nav aria-label="Card category filters" class="flex items-center gap-xs">
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="px-sm py-xs rounded-full bg-accent-soft border border-accent-primary text-on-accent-soft whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">All</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Commander</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Creatures</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Spells</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Lands</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="px-sm py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Double-Faced</span>
+          </button>
+        </nav>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-text-secondary text-label-md absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Filter cards..." aria-label="Filter cards in deck" class="w-32 2xl:w-44 pl-7 pr-sm py-xs rounded-md bg-bg-elevated border border-border-subtle text-text-primary placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-accent-primary focus:ring-0">
+        </div>
+      </div>
+
+      <!-- Right: Import Deck (Ghost) + Export Print PDF (Primary Purple) -->
+      <div class="flex items-center gap-sm shrink-0">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-transparent border border-border-subtle text-text-primary hover:bg-bg-elevated whitespace-nowrap transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg text-text-secondary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Import Deck</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" disabled class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-bg-elevated border border-border-subtle text-text-secondary cursor-not-allowed whitespace-nowrap">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">print</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Export Print PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- THREE-PANE WORKSPACE -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+
+      <!-- LEFT SIDEBAR: Empty Decklist Editor (320px width) -->
+      <aside aria-label="Decklist Editor" class="w-full lg:w-80 shrink-0 bg-bg-surface border-b lg:border-b-0 lg:border-r border-border-subtle flex flex-col justify-between p-lg gap-md">
+
+        <div class="flex flex-col gap-md flex-1 min-h-0">
+          <!-- Segmented Tabs: Decklist (active) & Deck Stats -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Decklist views" class="grid grid-cols-2 p-xs rounded-md bg-bg-canvas border border-border-subtle gap-xs">
+              <button role="tab" id="tab-decklist" aria-selected="true" aria-controls="panel-decklist" tabindex="0" class="px-md py-xs rounded-sm bg-bg-elevated text-text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Decklist</span>
+              </button>
+              <button role="tab" id="tab-stats" aria-selected="false" aria-controls="panel-stats" tabindex="-1" class="px-md py-xs rounded-sm bg-transparent text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Deck Stats</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty Decklist Textarea -->
+          <div role="tabpanel" id="panel-decklist" aria-labelledby="tab-decklist" class="flex flex-col gap-md flex-1 min-h-0">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-text-secondary">Commander &amp; 99</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">Moxfield / MTGO</span>
+            </div>
+
+            <textarea id="decklist-textarea" aria-label="MTG Decklist" spellcheck="false" rows="18" placeholder="Paste Moxfield, Archidekt, or ManaBox list here..." class="w-full flex-1 min-h-80 rounded-md bg-bg-canvas border border-border-subtle focus:border-accent-primary focus:ring-0 p-md font-mono text-mono-md text-text-primary placeholder:text-text-secondary resize-none leading-relaxed"></textarea>
+
+            <!-- Action Row: Sync Deck + Clear -->
+            <div class="flex items-center gap-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-xs px-lg py-sm rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">sync</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sync Deck</span>
+              </button>
+              <button data-component-id="button-clear" data-component-type="button" data-component-variant="tertiary" type="button" disabled class="px-md py-sm rounded-md bg-bg-elevated border border-border-subtle text-text-secondary cursor-not-allowed">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Clear</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer: Exclude Basic Lands Toggle -->
+        <div class="flex flex-col gap-md pt-md border-t border-border-subtle">
+          <label class="flex items-center justify-between gap-md cursor-pointer">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-text-primary">Exclude Basic Lands</span>
+            <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-bg-elevated border border-border-subtle p-0">
+              <span class="pointer-events-none block h-4 w-4 rounded-full bg-text-secondary"></span>
+            </button>
+          </label>
+        </div>
+      </aside>
+
+      <!-- CENTER CANVAS: Hero Empty State Dropzone -->
+      <main class="flex-1 bg-bg-canvas flex items-center justify-center p-xl min-w-0">
+        <div class="w-full max-w-[540px] rounded-2xl border-2 border-dashed border-border-subtle bg-bg-surface/60 p-2xl flex flex-col items-center text-center gap-lg">
+
+          <!-- Glowing Purple Card-Stack Icon -->
+          <div class="w-16 h-16 rounded-lg bg-accent-soft border border-accent-primary shadow-[0_0_28px_rgba(124,58,237,0.4)] flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-accent-soft text-3xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">layers</span>
+          </div>
+
+          <!-- Heading & Subtext -->
+          <div class="flex flex-col gap-sm">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-text-primary text-balance">
+              Start Building Your Commander Proxy Sheet
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty max-w-md mx-auto">
+              Paste a 100-card decklist on the left, drop a .txt deck file here, or load a sample Commander deck to preview 63mm × 88mm print sheets.
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-md pt-xs">
+            <button id="load-sample-btn" data-component-id="button-hero-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-accent-primary text-on-accent-primary hover:bg-accent-hover whitespace-nowrap transition-colors duration-state-change ease-state-change shadow-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Load Sample Commander Deck</span>
+            </button>
+
+            <button id="paste-clipboard-btn" data-component-id="button-hero-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-bg-elevated border border-border-subtle text-text-primary hover:border-accent-hover whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-label-lg text-text-secondary" aria-hidden="true">content_paste</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Paste from Clipboard</span>
+            </button>
+          </div>
+
+          <!-- Bottom Quick Tips Row -->
+          <div class="flex flex-wrap items-center justify-center gap-sm pt-md border-t border-border-subtle w-full">
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-bg-canvas border border-border-subtle font-label text-label-sm text-text-secondary whitespace-nowrap">
+              <span class="font-mono text-mono-sm text-on-accent-soft">1.</span> Import List
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-bg-canvas border border-border-subtle font-label text-label-sm text-text-secondary whitespace-nowrap">
+              <span class="font-mono text-mono-sm text-on-accent-soft">2.</span> Pick Alternate Art
+            </span>
+            <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-bg-canvas border border-border-subtle font-label text-label-sm text-text-secondary whitespace-nowrap">
+              <span class="font-mono text-mono-sm text-on-accent-soft">3.</span> Print at 100% Scale
+            </span>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR: Print Settings (280px width) -->
+      <aside aria-label="Print Settings" class="w-full lg:w-72 shrink-0 bg-bg-surface border-t lg:border-t-0 lg:border-l border-border-subtle flex flex-col justify-between p-lg gap-lg">
+
+        <div class="flex flex-col gap-lg">
+          <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-text-secondary">Print Sheet Layout</span>
+
+          <!-- Mini Live Wireframe Diagram -->
+          <div class="bg-bg-canvas border border-border-subtle rounded-md p-md flex flex-col items-center gap-sm">
+            <div class="relative w-32 aspect-[85/110] bg-paper-white rounded-sm p-3 shadow-md flex items-center justify-center">
+              <span class="absolute top-1 left-1 w-2 h-2 border-t border-l border-on-paper-white"></span>
+              <span class="absolute top-1 right-1 w-2 h-2 border-t border-r border-on-paper-white"></span>
+              <span class="absolute bottom-1 left-1 w-2 h-2 border-b border-l border-on-paper-white"></span>
+              <span class="absolute bottom-1 right-1 w-2 h-2 border-b border-r border-on-paper-white"></span>
+              <div class="grid grid-cols-3 gap-1 w-full h-full">
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+                <div class="border border-border-subtle bg-bg-elevated/15 rounded-sm"></div>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary">US Letter · 3×3 Grid</span>
+          </div>
+
+          <!-- Paper Size Dropdown -->
+          <div class="flex flex-col gap-xs">
+            <label for="paper-size-select" data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Paper Size</label>
+            <select id="paper-size-select" class="w-full rounded-md bg-bg-elevated border border-border-subtle text-text-primary font-body text-body-sm px-md py-sm focus:outline-none focus:border-accent-primary focus:ring-0">
+              <option value="letter">US Letter (8.5&#34; × 11&#34;)</option>
+              <option value="a4">A4 (210mm × 297mm)</option>
+            </select>
+          </div>
+
+          <!-- Card Size Locked Readout + 100% Scale Badge -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Card Size</span>
+            <div class="flex items-center justify-between rounded-md bg-bg-canvas border border-border-subtle px-md py-sm">
+              <div class="flex items-center gap-xs">
+                <span class="material-symbols-outlined text-text-secondary text-label-lg" aria-hidden="true">lock</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-primary tabular-nums">63mm × 88mm</span>
+              </div>
+              <span class="px-sm py-0 rounded-full bg-status-success text-on-status-success font-label text-label-sm">100% Scale</span>
+            </div>
+          </div>
+
+          <!-- Card Gap Segmented Buttons -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Card Gap</span>
+            <div class="grid grid-cols-3 p-xs rounded-md bg-bg-canvas border border-border-subtle gap-xs">
+              <button type="button" class="px-sm py-xs rounded-sm bg-transparent text-text-secondary font-mono text-mono-sm">0mm</button>
+              <button type="button" class="px-sm py-xs rounded-sm bg-bg-elevated text-text-primary font-mono text-mono-sm">1mm</button>
+              <button type="button" class="px-sm py-xs rounded-sm bg-transparent text-text-secondary font-mono text-mono-sm">2mm</button>
+            </div>
+          </div>
+
+          <!-- Crop Marks Toggle + Color Selector -->
+          <div class="flex flex-col gap-sm">
+            <label class="flex items-center justify-between gap-md cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">Crop Marks</span>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center justify-end rounded-full bg-accent-primary border border-accent-primary p-0">
+                <span class="pointer-events-none block h-4 w-4 rounded-full bg-on-accent-primary"></span>
+              </button>
+            </label>
+
+            <div class="grid grid-cols-2 p-xs rounded-md bg-bg-canvas border border-border-subtle gap-xs">
+              <button type="button" class="px-sm py-xs rounded-sm bg-bg-elevated text-text-primary font-label text-label-sm">Black</button>
+              <button type="button" class="px-sm py-xs rounded-sm bg-transparent text-text-secondary font-label text-label-sm">Gray</button>
+            </div>
+          </div>
+
+          <!-- DFC Handling Radio Buttons -->
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary">DFC Handling</span>
+            <div class="flex flex-col gap-xs">
+              <label class="flex items-center gap-sm px-md py-sm rounded-md bg-bg-canvas border border-border-subtle cursor-pointer">
+                <input type="radio" name="dfc-handling" value="both" checked class="text-accent-primary bg-bg-elevated border-border-subtle focus:ring-accent-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Print Front &amp; Back</span>
+              </label>
+              <label class="flex items-center gap-sm px-md py-sm rounded-md bg-bg-canvas border border-border-subtle cursor-pointer">
+                <input type="radio" name="dfc-handling" value="front" class="text-accent-primary bg-bg-elevated border-border-subtle focus:ring-accent-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-primary">Front Only</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Card at Bottom -->
+        <div class="rounded-md bg-bg-canvas border border-border-subtle p-md flex flex-col gap-xs">
+          <span data-design-text-token="section-header" class="font-section text-section-header uppercase text-text-secondary">Print Summary</span>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">0 Printable Faces → 0 Pages</p>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+
+
+</body></html>

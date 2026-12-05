@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProxyForge EDH — Art Picker Modal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-canvas': '#0B0D12',
+        'bg-surface': '#131720',
+        'bg-elevated': '#1B202C',
+        'border-subtle': '#242B3D',
+        'accent-primary': '#7C3AED',
+        'on-accent-primary': '#FFFFFF',
+        'accent-hover': '#9333EA',
+        'on-accent-hover': '#FFFFFF',
+        'accent-soft': '#1D1732',
+        'on-accent-soft': '#DDD6FE',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'status-success': '#10B981',
+        'on-status-success': '#0B0D12',
+        'status-warning': '#F59E0B',
+        'on-status-warning': '#0B0D12',
+        'status-danger': '#EF4444',
+        'on-status-danger': '#0B0D12',
+        'paper-white': '#F8FAFC',
+        'on-paper-white': '#0B0D12',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'section-header': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '700' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'overlay-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'overlay-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0D12; }
+    ::-webkit-scrollbar-thumb { background: #242B3D; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+  </style>
+</head>
+<body class="bg-bg-canvas text-text-primary font-body antialiased selection:bg-accent-primary selection:text-on-accent-primary">
+
+  <!-- Background 3-Column Workspace (Dimmed behind modal overlay) -->
+  <div aria-hidden="true" class="min-h-[1024px] flex flex-col bg-bg-canvas text-text-primary select-none pointer-events-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="h-14 shrink-0 bg-bg-surface border-b border-border-subtle px-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <div class="w-7 h-8 rounded-sm bg-accent-soft border border-accent-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-accent-soft text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;">playing_cards</span>
+        </div>
+        <span class="font-title text-title-md text-text-primary">ProxyForge EDH</span>
+        <div class="h-5 w-px bg-border-subtle"></div>
+        <span class="font-label text-label-lg text-text-secondary">Atraxa, Praetors&#39; Voice — Superfriends</span>
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-bg-elevated text-text-secondary font-label text-label-sm">100 / 100</span>
+      </div>
+      <div class="flex items-center gap-sm">
+        <span class="px-md py-sm rounded-md border border-border-subtle text-text-secondary font-label text-label-md">Import Deck</span>
+        <span class="px-md py-sm rounded-md bg-accent-primary text-on-accent-primary font-label text-label-md">Export Print PDF</span>
+      </div>
+    </header>
+
+    <!-- 3-Column Workspace Shell -->
+    <div class="flex-1 flex min-h-0">
+      <aside class="w-80 shrink-0 bg-bg-surface border-r border-border-subtle p-lg flex flex-col gap-md">
+        <div class="grid grid-cols-2 p-xs rounded-md bg-bg-canvas border border-border-subtle gap-xs">
+          <div class="px-md py-xs rounded-sm bg-bg-elevated text-center font-label text-label-md text-text-primary">Decklist</div>
+          <div class="px-md py-xs rounded-sm text-center font-label text-label-md text-text-secondary">Deck Stats</div>
+        </div>
+        <div class="flex-1 rounded-md bg-bg-canvas border border-border-subtle p-md font-mono text-mono-md text-text-secondary">
+          1 Atraxa, Praetors&#39; Voice (2XM) 190<br>
+          1 Sol Ring (CMM) 410<br>
+          1 Arcane Signet (CMM) 367<br>
+          1 Command Tower (CMM) 420
+        </div>
+      </aside>
+      <main class="flex-1 bg-bg-canvas p-xl grid grid-cols-3 gap-lg items-start">
+        <div class="aspect-[63/88] rounded-[4.75%] bg-bg-surface border-2 border-accent-primary p-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVgNXTRG-kFh78WUXhsndkuB5mfJzyDLyDem41vHYVTBEaOYkXJ-vTyoGufqMLUBa-xNjZZuUul5HMgkfe10jursnTzNA43EwVGe_odnWqywe-OPPG3BU-XuG2wfT4ixhf5-KByJeWGGoKPpeb3XuZOINPrL1vui2F-kO3yiBs75axnneD4aQq4Rd67Qr7dQf-J1rmVyf-_mVXj7C-NL5RT-N6gxUprA-SDzYs7FxhufRY" alt class="w-full aspect-[4/3] object-cover rounded-sm mt-lg">
+        </div>
+        <div class="aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle p-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAp82Dpy9bFTvtT47dgX8WFRGzk0_HqdrUjAwHk8c4Ik77fp4igT9o-W-o-FoaBNSwuoFKqG5VBykD7tR1XLMMzM30L_BOOx9PK6CkaOHfzmd1_erQABvmVk6V9f5J9KOX-wudw2_kW_1zH3nCbUGshdVzi5UJ8Vhw2haohNz3UCfvxbuIDq6DMZV-BFhokwPycJyLoM6vYpL4KFSVFKkrjYyTvrDK4xeC3KDLIeAWiYvJFfqM" alt class="w-full aspect-[4/3] object-cover rounded-sm mt-lg">
+        </div>
+        <div class="aspect-[63/88] rounded-[4.75%] bg-bg-surface border border-border-subtle p-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2JtGkDjt9MoCqWtcq69HVir7zZ-WFHfgIMguGP-xM7YwdAXFB3D6KcNpVCTOYX6tRNTaljRi9HmZ51lb6aVAxgf5SWL8do5C2-TvD5axhLv-DU4K4gUlryx7BfPS1-xY0SlDTAtYB1cpfJAoqybH_RV4qCjD1JsyS6H_l2dubJgGXZkn0t82bLfagTHIFPybj3mzMhxgIqWDgpJPMpFpk7MdHZ3FU3vrDQVcz9eNmE5I1wVTuCmtDeA" alt class="w-full aspect-[4/3] object-cover rounded-sm mt-lg">
+        </div>
+      </main>
+      <aside class="w-72 shrink-0 bg-bg-surface border-l border-border-subtle p-lg flex flex-col gap-lg">
+        <span class="font-section text-section-header uppercase text-text-secondary">Print Sheet Layout</span>
+        <div class="bg-bg-canvas border border-border-subtle rounded-md p-md flex justify-center">
+          <div class="w-32 aspect-[85/110] bg-paper-white rounded-sm p-3 grid grid-cols-3 gap-1">
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+            <div class="border border-border-subtle rounded-sm"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ART PICKER MODAL OVERLAY -->
+  <div id="art-picker-backdrop" role="dialog" aria-modal="true" aria-labelledby="art-modal-title" class="fixed inset-0 z-50 bg-bg-canvas/80 backdrop-blur-md flex items-center justify-center p-xl">
+    <!-- Modal Container: 960px max-width, 85vh height, rounded-lg, #131720 surface, #242B3D border -->
+    <div class="w-full max-w-[960px] h-[870px] bg-bg-surface border border-border-subtle rounded-lg flex flex-col overflow-hidden shadow-2xl" data-stitch-vh="h-[870px]===h-[85vh]">
+
+      <!-- Sticky Header -->
+      <header class="sticky top-0 z-20 shrink-0 bg-bg-surface border-b border-border-subtle px-xl py-lg flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <h1 id="art-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-text-primary">Sol Ring</h1>
+              <span data-design-text-token="mono-sm" class="inline-flex items-center justify-center px-sm py-0 rounded-full bg-bg-elevated border border-border-subtle font-mono text-mono-sm text-text-primary tabular-nums">{1}</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary tabular-nums">84 Printings Available on Scryfall</p>
+          </div>
+
+          <button id="close-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close Art Picker" class="w-8 h-8 rounded-md bg-bg-elevated border border-border-subtle text-text-secondary hover:text-text-primary hover:border-accent-hover flex items-center justify-center transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <!-- Search Input -->
+          <div class="relative flex items-center flex-1 min-w-60">
+            <span class="material-symbols-outlined text-text-secondary text-label-lg absolute left-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="printing-search-input" type="search" placeholder="Filter by set name, code, or artist..." aria-label="Filter printings by set name, code, or artist" class="w-full pl-9 pr-md py-sm rounded-md bg-bg-elevated border border-border-subtle text-text-primary placeholder:text-text-secondary font-body text-body-sm focus:outline-none focus:border-accent-primary focus:ring-0 transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <!-- Quick Frame Filter Pills -->
+          <nav aria-label="Frame style filters" class="flex items-center gap-xs flex-wrap" id="frame-filter-pills">
+            <button data-frame="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="frame-pill px-md py-xs rounded-full bg-accent-soft border border-accent-primary text-on-accent-soft whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">All Art</span>
+            </button>
+            <button data-frame="borderless" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="frame-pill px-md py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Borderless</span>
+            </button>
+            <button data-frame="extended" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="frame-pill px-md py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Extended Art</span>
+            </button>
+            <button data-frame="showcase" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="frame-pill px-md py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Showcase</span>
+            </button>
+            <button data-frame="retro" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="frame-pill px-md py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Retro Frame</span>
+            </button>
+            <button data-frame="secret-lair" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="frame-pill px-md py-xs rounded-full bg-transparent border border-transparent text-text-secondary hover:bg-bg-elevated hover:text-text-primary whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Secret Lair</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Scrollable 4-Column Printings Grid -->
+      <div class="flex-1 overflow-y-auto p-xl">
+        <div id="printings-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-lg items-start">
+
+          <!-- PRINTING 1 (ACTIVE / SELECTED): Commander Masters CMM #410 -->
+          <button type="button" data-printing-id="cmm-410" data-frame="borderless" data-search="commander masters cmm 410 mike bierek" aria-pressed="true" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border-2 border-accent-primary shadow-[0_0_24px_rgba(124,58,237,0.4)] transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAp82Dpy9bFTvtT47dgX8WFRGzk0_HqdrUjAwHk8c4Ik77fp4igT9o-W-o-FoaBNSwuoFKqG5VBykD7tR1XLMMzM30L_BOOx9PK6CkaOHfzmd1_erQABvmVk6V9f5J9KOX-wudw2_kW_1zH3nCbUGshdVzi5UJ8Vhw2haohNz3UCfvxbuIDq6DMZV-BFhokwPycJyLoM6vYpL4KFSVFKkrjYyTvrDK4xeC3KDLIeAWiYvJFfqM" alt="Sol Ring — Commander Masters (CMM #410)" class="w-full h-full object-cover">
+              <!-- Selected Checkmark Pill Badge -->
+              <span class="selected-badge absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Commander Masters</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-accent-soft tabular-nums">CMM #410</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Mike Bierek</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- PRINTING 2: Kaladesh Inventions MPS #024 -->
+          <button type="button" data-printing-id="mps-024" data-frame="showcase" data-search="kaladesh inventions masterpiece mps 024 volkan baga" aria-pressed="false" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border border-border-subtle group-hover:border-accent-hover transition-all duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGumpvZ_3Q8MAFEX07m1AltnpfrHGoZ3aDOyhVz4UOOZGzeSVvfprz2uk3zj2aJarR5xvblc2gLmwXRLP1A3CsDBxRa7uwGqlLHiQgoYi13cjj882XMxe4wLbLIAmq9Z_OitsJBuSO74paXozutJQE7R-hF687Q0syPM4yjHfAnDFwmt52ih1Xejuut7lVnAQJNbnGIwcsgJl8fbgpKIttWRY3QimbCQReR8tAf3nzCOVtzIequM3Skw" alt="Sol Ring — Kaladesh Inventions (MPS #024)" class="w-full h-full object-cover">
+              <span class="selected-badge hidden absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Kaladesh Inventions</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">MPS #024</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Volkan Baga</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- PRINTING 3: The Brothers' War Retro BRR #055 -->
+          <button type="button" data-printing-id="brr-055" data-frame="retro" data-search="brothers war retro frame brr 055 mark tedin" aria-pressed="false" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border border-border-subtle group-hover:border-accent-hover transition-all duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfffc3v8cgG8wlWXI5WDtE82ZKYKn5ENC3VZMOE-OvD0DtZyVq79koK5NujjaDfo3R185YYMekSeoui42GnHcRHv9cagtMC5B_l3wm9LEDekWCQgWzRtlWITImLFVXJR4AsrR0fwfGc44RaXx5T5jMXnNXGnH4Og5uSBoPi0O8PJZpE1Xcoeef3hD0OWnA8N9jPUmmZAskknayrgYXduJIL3VyPoUpCqP6s-TMNzrrE24QngeBNQ" alt="Sol Ring — The Brothers&#39; War Retro (BRR #055)" class="w-full h-full object-cover">
+              <span class="selected-badge hidden absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Brothers&#39; War Retro</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">BRR #055</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Mark Tedin</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- PRINTING 4: Secret Lair Drop SLD #1494 -->
+          <button type="button" data-printing-id="sld-1494" data-frame="secret-lair" data-search="secret lair drop sld 1494 justine jones" aria-pressed="false" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border border-border-subtle group-hover:border-accent-hover transition-all duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOPLdDwx5zU1-SJIgI-IXE5PKuGgTXUwxTkIol1K2zM42AFqchz6z6AhjiKp9JcLYzKhybrrMyztNKMPXSBumHZo3_Bb1nSN8ohdCY-i7bGX10O_qkH_tqX1QibVvn9wvm9CkDJEHKVs0E6HOSk5W-cVKSkUgVzdnAKknSlQcfZljpIeEjC1jNmQtw04vbQcBxBSnA4oRBijFjdPhL-WD4RCNfKb5DQb955jMnchLNno3So7J-Gnbep-qg0ZE" alt="Sol Ring — Secret Lair Drop (SLD #1494)" class="w-full h-full object-cover">
+              <span class="selected-badge hidden absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Secret Lair Drop</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">SLD #1494</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Justine Jones</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- PRINTING 5: Tales of Middle-earth LTC #284 -->
+          <button type="button" data-printing-id="ltc-284" data-frame="showcase" data-search="tales of middle earth ltc 284 anato finnstark" aria-pressed="false" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border border-border-subtle group-hover:border-accent-hover transition-all duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtcbv_MfAVrQ9u472SazJnIAMJc9wvwwgAUfLhAMF9LxB7ZJBzhXohXNkHbNnm3pWzIjl0CRsc5R5BljFUxjQdFOcPbNuSI2nTactQp-AIJHcyrZcjCDERo9NgIz7TgQX8P39hNZNmesjEZYVe3JGTWadwpKt5eCIrnYL1xBOw2-FMuKdrkLhRzfznWz4Ml57HtBQ5M1R65PG-CoUV6mUQHlYK5dPHAn-HJhVxkXb6YgeZ9idJ" alt="Sol Ring — Tales of Middle-earth (LTC #284)" class="w-full h-full object-cover">
+              <span class="selected-badge hidden absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Tales of Middle-earth</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">LTC #284</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Anato Finnstark</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- PRINTING 6: Phyrexia: All Will Be One ONC #032 -->
+          <button type="button" data-printing-id="onc-032" data-frame="showcase" data-search="phyrexia all will be one onc 032 dominik mayer" aria-pressed="false" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border border-border-subtle group-hover:border-accent-hover transition-all duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuFCtdinHfCoWjYrft0Ql7AOYAzQzuvrSUovAwE0qE_4-Ef4gvIuHIM3hywGeAatSMU6wmM-utyR1qPh5nZ9f4N8jJ7_dA60WxGQvrIehkxHYFNp7hHxE2AxjJG4QBzAgHVJLcT9JUSDi1hbjF6oqW1nuMraesqhklD4N9ppZUZx_KsMk3r4D1BTECdza0l_eIEGTouVW5eieym5MxQCkd3cojbVmrwMriKLtjNynysJ4-8nYoLjPr-O5v" alt="Sol Ring — Phyrexia: All Will Be One (ONC #032)" class="w-full h-full object-cover">
+              <span class="selected-badge hidden absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Phyrexia Commander</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">ONC #032</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Dominik Mayer</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- PRINTING 7: Kamigawa Neon Dynasty NEC #158 -->
+          <button type="button" data-printing-id="nec-158" data-frame="secret-lair" data-search="kamigawa neon dynasty nec 158 raita kazama" aria-pressed="false" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border border-border-subtle group-hover:border-accent-hover transition-all duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAI-sSNE6rwwvuXf-WbuoD4BWUSawQQtPmduBASGX1QCaLqXQphwyOa7wAMx-habxMBPkoIZDVlBNIw1-FB7PUwg4lsGdsu3r99vEBXJQ_DREgI89-AG1z09LurF4EZPPPf25ezXdVUu9sOXiYPHfJ9Fffv0kLXPJUCCbrkVip2g9b668gI8gx-okrEwG7IC0VPaMOFtHSEbPPkpBME_te6HEW7wdn-AHRNt3g9fYXEKxrvV2Pb" alt="Sol Ring — Neon Dynasty Commander (NEC #158)" class="w-full h-full object-cover">
+              <span class="selected-badge hidden absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Neon Dynasty</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">NEC #158</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Raita Kazama</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- PRINTING 8: Commander Legends Extended CMR #472 -->
+          <button type="button" data-printing-id="cmr-472" data-frame="extended" data-search="commander legends extended art cmr 472 joseph meehan" aria-pressed="false" class="printing-card group flex flex-col gap-sm text-left rounded-[4.75%] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary">
+            <div class="card-frame relative w-full aspect-[63/88] rounded-[4.75%] overflow-hidden bg-bg-canvas border border-border-subtle group-hover:border-accent-hover transition-all duration-state-change ease-state-change group-hover:-translate-y-0.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnobcsWsvSkGpPdmYrkiZNLderte9Mm7UtHp3ODjrQ42PrMs5BPrFs0Ff_ZvamG682JS0ncqUlynbQhZX9kO4UgsQtkEe6YTkhOLvWmj9IT0zeeyhZtTXLo2Z2BdaIsfFzVN_4zlraUlIqP_awndJF_HvGdTqunKac7bBb6kBmSiYCyAWo2JBr_8A8bf34PKIicwPLQNbo7SsAVK3E1OFU3nsG2eukqP8pB9aT_hfqnOQBuefWWHywb28" alt="Sol Ring — Commander Legends Extended (CMR #472)" class="w-full h-full object-cover">
+              <span class="selected-badge hidden absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-primary text-on-accent-primary shadow-md">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0 px-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-text-primary truncate">Commander Legends</span>
+              <div class="flex items-center justify-between gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-secondary tabular-nums">CMR #472</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary truncate">Joseph Meehan</span>
+              </div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interactive Filtering & Selection Script -->
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('.frame-pill');
+      const searchInput = document.getElementById('printing-search-input');
+      const cards = document.querySelectorAll('.printing-card');
+      let activeFrame = 'all';
+
+      function filterPrintings() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          const frame = card.getAttribute('data-frame') || '';
+          const searchText = (card.getAttribute('data-search') || '').toLowerCase();
+          const matchesFrame = activeFrame === 'all' || frame === activeFrame;
+          const matchesQuery = !query || searchText.includes(query);
+          card.style.display = (matchesFrame && matchesQuery) ? '' : 'none';
+        });
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeFrame = pill.getAttribute('data-frame');
+          pills.forEach(function (p) {
+            const isActive = p === pill;
+            p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            p.classList.toggle('bg-accent-soft', isActive);
+            p.classList.toggle('border-accent-primary', isActive);
+            p.classList.toggle('text-on-accent-soft', isActive);
+            p.classList.toggle('bg-transparent', !isActive);
+            p.classList.toggle('border-transparent', !isActive);
+            p.classList.toggle('text-text-secondary', !isActive);
+          });
+          filterPrintings();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterPrintings);
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            const isSelected = c === card;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            const frame = c.querySelector('.card-frame');
+            const badge = c.querySelector('.selected-badge');
+            frame.classList.toggle('border-2', isSelected);
+            frame.classList.toggle('border-accent-primary', isSelected);
+            frame.classList.toggle('shadow-[0_0_24px_rgba(124,58,237,0.4)]', isSelected);
+            frame.classList.toggle('border', !isSelected);
+            frame.classList.toggle('border-border-subtle', !isSelected);
+            badge.classList.toggle('hidden', !isSelected);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
